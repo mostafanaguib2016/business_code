@@ -30,7 +30,7 @@ class CustomButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: width ?? 343.w, // ,
+        width: MediaQuery.of(context).size.width,
         height: height ?? 55.h,
         alignment: Alignment.center,
         margin: EdgeInsets.symmetric(horizontal: horizontal ?? 0,vertical: vertical ?? 0),
@@ -38,9 +38,11 @@ class CustomButton extends StatelessWidget {
           // color: bgColor ?? Colors.transparent,
           gradient: LinearGradient(
             colors: [
-              Color(0xFF66A19C),
               Color(0xFF92B8B4),
+              Color(0xFF66A19C),
             ],
+            begin: Alignment.topLeft,
+            stops: [0.3,1]
           ),
           borderRadius: BorderRadius.circular(radius ?? AppSizes.s12),
           border: Border.all(

@@ -4,13 +4,18 @@ part 'user_model.g.dart';
 @HiveType(typeId: 0)
 class UserModel extends HiveObject {
   @HiveField(0)
-  String id;
-
+  String firstName;
   @HiveField(1)
-  String email;
-
+  String lastName;
   @HiveField(2)
-  String passwordHash; // for demo we store plain or hashed
+  String email;
+  @HiveField(3)
+  String password;
 
-  UserModel({required this.id, required this.email, required this.passwordHash});
+  UserModel({
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.password,
+  });
 }

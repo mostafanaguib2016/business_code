@@ -4,29 +4,21 @@ part 'card_model.g.dart';
 @HiveType(typeId: 1)
 class CardModel extends HiveObject {
   @HiveField(0)
-  String id;
+  String cardHolder;
 
   @HiveField(1)
-  String ownerUserId; // link to user
+  String cardNumber;
 
   @HiveField(2)
-  String title;
+  String expiryDate;
 
   @HiveField(3)
-  String subtitle;
-
-  @HiveField(4)
-  String imagePath; // local path for picked image (mock scanned)
-
-  @HiveField(5)
-  DateTime createdAt;
+  String cardImage; // لو عايز تحفظ الصورة من الكاميرا مثلاً
 
   CardModel({
-    required this.id,
-    required this.ownerUserId,
-    required this.title,
-    required this.subtitle,
-    required this.imagePath,
-    DateTime? createdAt,
-  }) : createdAt = createdAt ?? DateTime.now();
+    required this.cardHolder,
+    required this.cardNumber,
+    required this.expiryDate,
+    required this.cardImage,
+  });
 }
