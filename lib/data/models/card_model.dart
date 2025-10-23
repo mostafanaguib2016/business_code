@@ -4,21 +4,25 @@ part 'card_model.g.dart';
 @HiveType(typeId: 1)
 class CardModel extends HiveObject {
   @HiveField(0)
-  String cardHolder;
+  String name;
 
   @HiveField(1)
-  String cardNumber;
+  String title;
 
   @HiveField(2)
-  String expiryDate;
+  String email;
 
   @HiveField(3)
-  String cardImage; // لو عايز تحفظ الصورة من الكاميرا مثلاً
+  String phone;
+
+  @HiveField(4)
+  String website;
 
   CardModel({
-    required this.cardHolder,
-    required this.cardNumber,
-    required this.expiryDate,
-    required this.cardImage,
+    required this.name,
+    required this.title,
+    required this.email,
+    required this.phone,
+    required this.website
   });
 }

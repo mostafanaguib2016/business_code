@@ -1,5 +1,6 @@
 import 'package:bussiness_code/data/hive_boxes.dart';
 import 'package:bussiness_code/data/models/user_model.dart';
+import 'package:bussiness_code/helper/shared_prefs.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
@@ -62,6 +63,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     if (user.email.isEmpty) {
       emit(state.copyWith(error: 'Invalid credentials', loading: false));
     } else {
+      await SharedPrefsHelper.saveUser(name: user.firstName, email: user.email);
       emit(state.copyWith(user: user, loading: false, error: null));
     }
   }

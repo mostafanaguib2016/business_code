@@ -16,10 +16,8 @@ class CardBloc extends Bloc<CardEvent, CardState> {
 
     final cardsBox = HiveBoxes.getCardsBox();
 
-    // حفظ الكارت الجديد
     await cardsBox.add(event.card);
 
-    // تحديث الليست بعد الإضافة
     final updatedCards = cardsBox.values.toList();
     emit(state.copyWith(cards: updatedCards, loading: false));
   }

@@ -51,7 +51,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Account created successfully!')),
                   );
-                  Navigator.pushReplacementNamed(context, '/login');
+                  Navigator.pushReplacementNamed(context, Routes.loginRoute);
                 }
               },
               builder: (context,state) {
@@ -147,7 +147,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           borderColor: ColorManager.borderGrey,
                           validator: (value) {
                             if (value!.trim().isEmpty) {
-                              return AppStrings.emailRequired;
+                              return AppStrings.passwordRequired;
                             }
                             return null;
                           },
@@ -211,13 +211,20 @@ class _SignupScreenState extends State<SignupScreen> {
                             // Navigator.pushReplacementNamed(
                             //     context, Routes.mainRoute);
 
-                            if (_formKey.currentState!.validate()) {
-                              context.read<AuthBloc>().add(SignUpRequested(
-                                firstName: firstNameController.text.trim(),
-                                secondName: secondNameController.text.trim(),
-                                email: emailController.text.trim(),
-                                password: passwordController.text.trim(),
-                              ));
+                            if(passwordController.text.trim() == confirmPasswordController.text.trim()){
+                              if (_formKey.currentState!.validate()) {
+                                context.read<AuthBloc>().add(SignUpRequested(
+                                  firstName: firstNameController.text.trim(),
+                                  secondName: secondNameController.text.trim(),
+                                  email: emailController.text.trim(),
+                                  password: passwordController.text.trim(),
+                                ));
+                              }
+                            }else{
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('Passwords don\'t match ')),
+                              );
+                              return;
                             }
 
                           },

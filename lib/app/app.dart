@@ -20,7 +20,7 @@ class _MyAppState extends State<MyApp> {
         debugShowCheckedModeBanner: false,
         theme: getApplicationTheme(),
         onGenerateRoute: RouteGenerator.getRoute,
-        initialRoute: Routes.loginRoute,
+        initialRoute: Routes.splash,
       ),
     );
   }
